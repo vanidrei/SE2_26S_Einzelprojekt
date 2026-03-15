@@ -72,4 +72,25 @@ class GameResultServiceTests {
         assertEquals(2, res[1].id)
     }
 
+    // Testet ob deleteGameResult einen vorhandenen Eintrag löscht
+    @Test
+    fun test_deleteGameResult_existingId_removesEntry() {
+        val gameResult = GameResult(0, "player1", 17, 15.3)
+
+        service.addGameResult(gameResult)
+        service.deleteGameResult(1)
+
+        assertEquals(0, service.getGameResults().size)
+    }
+
+    // Testet ob deleteGameResult bei nicht vorhandener ID nichts ändert
+    @Test
+    fun test_deleteGameResult_nonexistentId_doesNothing() {
+        val gameResult = GameResult(0, "player1", 17, 15.3)
+
+        service.addGameResult(gameResult)
+        service.deleteGameResult(99)
+
+        assertEquals(1, service.getGameResults().size)
+    }
 }
